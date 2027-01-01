@@ -26,26 +26,27 @@ end
 
 -- The game opens no message windows while a campaign's intro runs (override_ui "disable_event_panel_auto_open"): a message sent then only lands in the events list.
 -- So it is sent at the player's first click, or else at the next turn start, and again until its window has opened (or it waits behind another open one).
-local waiting, open = false, false     -- open: an event window shows
+-- In multiplayer a message from one player's click would happen on that PC only, so there it is sent once, at a turn start from turn 2 (both PCs run that).
+local waiting, open, multi = false, false, false     -- open: an event window shows
 local function tell()
 	waiting = false
 	if told then return end
 	pcall(function() game():show_message_event("custom_event_57201", 0, 0) end)   -- PanelOpenedCampaign comes during this call
-	told = open
+	told = open or multi
 end
 
 local function start()
 	local ok, mp = pcall(function() return game():model():is_multiplayer() end)
-	if not ok then result = "campaign not readable: left alone" elseif mp then result = "multiplayer: left alone" else ask() end
+	if not ok then result = "campaign not readable: left alone" else multi = mp and true or false; ask() end     -- multiplayer: both players need the DLL
 end
 
-events.WorldCreated[#events.WorldCreated + 1] = function() start(); waiting = TELL[result] or false end
+events.WorldCreated[#events.WorldCreated + 1] = function() start(); waiting = TELL[result] and not multi or false end
 events.FactionTurnStart[#events.FactionTurnStart + 1] = function(context)
 	if not context:faction():is_human() then return end
 	if result ~= "no dll" then start() end   -- again every turn, in case the game set 20 after the first call
 	if TELL[result] then
 		local ok, turn = pcall(function() return game():model():turn_number() end)
-		if ok and turn == 1 then waiting = not told else tell() end
+		if ok and turn == 1 then waiting = not told and not multi else tell() end
 	end
 end
 if events.PanelOpenedCampaign and events.PanelClosedCampaign and events.ComponentLClickUp then

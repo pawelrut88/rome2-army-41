@@ -16,11 +16,15 @@ Check your download in PowerShell with `Get-FileHash paw_army41.dll`. The SHA-25
 
     328d2b9e1669f02ea6288a84b1666e26ad60f670ee641fa674f27d18b5fb522a
 
+## Multiplayer campaigns: untested
+
+The mod also raises the limit in multiplayer campaigns, but I have not tested that at all. Both players need the mod and the same `paw_army41.dll`. If one of you is missing the file, your limits differ and the campaign can break. The game may not warn you about it in multiplayer, so check it yourselves before you start. Try it in a new campaign, not one you care about.
+
 ## What the DLL does
 
 The game sets the limit to 20 in every new campaign, and I found no table or script that can change it. The DLL changes that one number in the game's memory, and nothing else. It starts no other program, has no network code and writes no files.
 
-- The mod's script loads the DLL from the game folder when a campaign starts, and only in single player.
+- The mod's script loads the DLL from the game folder when a campaign starts.
 - Before it writes, it checks that the game code around the number is exactly the code it knows, and that the number is 20. If not, it changes nothing.
 - It was made for Rome II 2.4.0 (`Empire.Retail.dll`, 28,708,352 bytes).
 
