@@ -1,0 +1,60 @@
+# Armies of 41 (Total War: Rome II)
+
+Raises the limit of units in a land army from 20 to 41, for you and for the AI. It works with the game without mods, Divide et Impera and my First Triumvirate mod. It may work with other mods too, but I have only tested it with these three.
+
+The mod is on the Steam Workshop: link coming. It needs one file that Steam doesn't install, `paw_army41.dll`. You get it here, with all the source code.
+
+## Installation
+
+1. Subscribe to the mod on Steam.
+2. Close the game and download [paw_army41.dll](paw_army41.dll) (open the file here on GitHub, then press the download button).
+3. Put it in your Total War Rome II folder, next to `Rome2.exe`. In Steam: right-click the game, Manage, Browse local files.
+
+To remove it, delete the file and unsubscribe. The limit is saved with a campaign, so a campaign that has 41 keeps it.
+
+Check your download in PowerShell with `Get-FileHash paw_army41.dll`. The SHA-256 should be:
+
+    328d2b9e1669f02ea6288a84b1666e26ad60f670ee641fa674f27d18b5fb522a
+
+## What the DLL does
+
+The game sets the limit to 20 in every new campaign, and I found no table or script that can change it. The DLL changes that one number in the game's memory, and nothing else. It starts no other program, has no network code and writes no files.
+
+- The mod's script loads the DLL from the game folder when a campaign starts, and only in single player.
+- Before it writes, it checks that the game code around the number is exactly the code it knows, and that the number is 20. If not, it changes nothing.
+- It was made for Rome II 2.4.0 (`Empire.Retail.dll`, 28,708,352 bytes).
+
+The DLL isn't signed, so Windows or your antivirus may ask about it. If you'd rather not trust my file, build your own.
+
+## Build it yourself
+
+Run `build.bat` with the Visual Studio 2019 Build Tools (C++). The result is `built\paw_army41.dll`. When I built it again with the same tools, only the build time inside the file differed.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `paw_army41.dll` | the file you need |
+| `paw_army41.c` | its source code |
+| `test_part.h` | only for my offline tests, not part of the DLL |
+| `build.bat` | builds the DLL |
+| `LICENSE` | the GPL v3 |
+| `lua/paw_army41.lua` | the mod's script that calls the DLL (in the Steam pack) |
+| `lua/paw_army41_cards.lua` | shows the unit cards in two rows for large armies (in the Steam pack) |
+
+The pack also has the game's own `lua_scripts/export_historic_characters.lua` with two lines added at the end, which load the two scripts:
+
+```lua
+pcall(require, "data.lua_scripts.paw_army41")
+pcall(require, "data.lua_scripts.paw_army41_cards")
+```
+
+## Known issues
+
+See the Steam page.
+
+## Licence
+
+Copyright (C) 2027 pawelrut88. GPL v3: you may use, change and share this code, but if you share your version, it must be under the GPL too and come with its source code. See [LICENSE](LICENSE).
+
+This covers my own files here, not the game's files.
