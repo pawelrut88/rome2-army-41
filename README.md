@@ -30,9 +30,19 @@ The game sets the limit to 20 in every new campaign, and I found no table or scr
 
 The DLL is new and isn't signed, so Chrome may warn that it's rarely downloaded, and Windows or your antivirus may ask about it. You can see its virus scan on [VirusTotal](https://www.virustotal.com/gui/file/328d2b9e1669f02ea6288a84b1666e26ad60f670ee641fa674f27d18b5fb522a), check its SHA-256 (above), or build your own.
 
+## Submod: 82 v 82 battles
+
+A separate mod that needs Armies of 41 units. It lets an army and its reinforcements have up to 82 units on the battlefield at the same time in single player campaign battles, instead of 40, and makes the bar with the unit cards in battle wider. You need a good CPU for battles this big. It isn't on Steam yet.
+
+It needs its own file as well, [paw_battle82.dll](paw_battle82.dll), which goes next to `Rome2.exe` like the other one. If you only use Armies of 41 units, you don't need it. The SHA-256 should be:
+
+    3a84ae50c5d7161a567f7f7bdf3e611ecbc3ac09068e6dfffcf7bc132c776a2d
+
+The DLL changes two things in the game's memory: the number 40 for units in a battle, and the number that sets how wide the card bar can get. Before it writes, it checks that the game code around them is exactly the code it knows. It starts no other program, has no network code and writes no files. It was made for the same game version as `paw_army41.dll`. To build it yourself, run `battle82/build.bat`.
+
 ## Build it yourself
 
-Run `build.bat` with the Visual Studio 2019 Build Tools (C++). The result is `built\paw_army41.dll`. When I built it again with the same tools, only the build time inside the file differed.
+Run `build.bat` (for `paw_army41.dll`) with the Visual Studio 2019 Build Tools (C++). The result is `built\paw_army41.dll`. When I built it again with the same tools, only the build time inside the file differed.
 
 ## Files
 
@@ -47,6 +57,8 @@ Run `build.bat` with the Visual Studio 2019 Build Tools (C++). The result is `bu
 | `lua/paw_army41_cards.lua` | shows the unit cards in two rows for large armies (in the Steam pack) |
 | `lua/paw_army41_battle.lua` | shows all unit cards of large armies in the panels before and after a battle (in the Steam pack) |
 | `lua/paw_army41_exchange.lua` | shows the unit cards in two rows in the window for exchanging units (in the Steam pack) |
+| `paw_battle82.dll` | the file for the submod 82 v 82 battles |
+| `battle82/` | the submod's source code: the DLL's (`paw_battle82.c`), its `build.bat`, the script in the submod's pack (`paw_battle82.lua`) and `test_part.h`, only for my offline tests |
 
 The pack also has the game's own `lua_scripts/export_historic_characters.lua` with four lines added at the end, which load the four scripts:
 
