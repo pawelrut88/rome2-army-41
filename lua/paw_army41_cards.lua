@@ -7,7 +7,8 @@ MANY, GAP, CARD = 24, 2, 64     -- CARD: the width of the game's own card
 off, count = nil, 0             -- off: the error that switched it off; count: times two rows were made (for tests)
 root = nil                      -- set at UICreated
 local UIC, base, running, last
-local STEP, TICK = 0.1, "paw_a41_cards"
+local STEP, TICK = 0.1, "paw_a41_cards_"
+local serial, live = math.floor(os.clock() * 20), nil     -- every timer has a name of its own: the game saves a waiting timer with the campaign, and two with one name must never run side by side
 
 local function game()
 	for _, name in ipairs({ "lua_scripts.EpisodicScripting", "lua_scripts.episodicscripting" }) do
@@ -63,11 +64,11 @@ local function safe()
 	local ok, r = pcall(work); if not ok then off = tostring(r); return false end
 	return r
 end
-local function arm() local g = game(); if g then running = pcall(function() g:add_time_trigger(TICK, STEP) end) end end
+local function arm() local g = game(); if g then serial = serial + 1; live = TICK .. serial; running = pcall(function() g:add_time_trigger(live, STEP) end) end end
 function wake() if not off and not running then arm() end end
 
 events.UICreated[#events.UICreated + 1] = function(context) pcall(function() root = U(context.component); base = nil; last = nil; running = false end) end
-events.TimeTrigger[#events.TimeTrigger + 1] = function(context) if context.string == TICK then running = false; if safe() then arm() end end end
+events.TimeTrigger[#events.TimeTrigger + 1] = function(context) if running and context.string == live then running = false; if safe() then arm() end end end
 for _, e in ipairs({ "CharacterSelected", "SettlementSelected", "PanelOpenedCampaign" }) do
 	if events[e] then events[e][#events[e] + 1] = function() wake() end end
 end

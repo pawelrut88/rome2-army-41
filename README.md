@@ -45,13 +45,19 @@ Run `build.bat` with the Visual Studio 2019 Build Tools (C++). The result is `bu
 | `LICENSE` | the GPL v3 |
 | `lua/paw_army41.lua` | the mod's script that calls the DLL (in the Steam pack) |
 | `lua/paw_army41_cards.lua` | shows the unit cards in two rows for large armies (in the Steam pack) |
+| `lua/paw_army41_battle.lua` | shows all unit cards of large armies in the panels before and after a battle (in the Steam pack) |
+| `lua/paw_army41_exchange.lua` | shows the unit cards in two rows in the window for exchanging units (in the Steam pack) |
 
-The pack also has the game's own `lua_scripts/export_historic_characters.lua` with two lines added at the end, which load the two scripts:
+The pack also has the game's own `lua_scripts/export_historic_characters.lua` with four lines added at the end, which load the four scripts:
 
 ```lua
 pcall(require, "data.lua_scripts.paw_army41")
 pcall(require, "data.lua_scripts.paw_army41_cards")
+pcall(require, "data.lua_scripts.paw_army41_battle")
+pcall(require, "data.lua_scripts.paw_army41_exchange")
 ```
+
+It also has the game's own `ui/campaign ui/unit_exchange` and `ui/campaign ui/3c/unit_exchange` with one change: the two rows of unit cards are 1722 wide instead of 640, so the game makes the cards wide enough to read.
 
 ## Known issues
 
