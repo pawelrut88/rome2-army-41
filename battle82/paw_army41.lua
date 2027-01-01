@@ -11,14 +11,16 @@ local function game()
 	end
 end
 result = "not asked"   -- the last answer; read it with package.loaded["data.lua_scripts.paw_army41"].result
+reason = nil   -- what Windows said when no DLL could be loaded
 local fn
 TELL = { ["no dll"] = true, ["not set"] = true, ["wrong game build"] = true, ["no answer (another game build?)"] = true }   -- paw_battle82.lua reads result and TELL
 
 local function ask()
 	if not fn then
 		for _, dll in ipairs({ "paw_battle82.dll", "paw_army41.dll" }) do
-			local ok, f = pcall(package.loadlib, dll, "paw_army41")
-			if ok and type(f) == "function" then fn = f; break end
+			local ok, f, why = pcall(package.loadlib, dll, "paw_army41")
+			if ok and type(f) == "function" then fn, reason = f, nil; break end
+			reason = tostring(why or f)   -- paw_army41.dll's counts
 		end
 		if not fn then result = "no dll"; return end
 	end
