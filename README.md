@@ -38,7 +38,7 @@ It needs its own file as well, [paw_battle82.dll](paw_battle82.dll), which goes 
 
     3a84ae50c5d7161a567f7f7bdf3e611ecbc3ac09068e6dfffcf7bc132c776a2d
 
-The DLL changes two things in the game's memory: the number 40 for units in a battle, and the number that sets how wide the card bar can get. Before it writes, it checks that the game code around them is exactly the code it knows. It starts no other program, has no network code and writes no files. It was made for the same game version as `paw_army41.dll`. To build it yourself, run `battle82/build.bat`.
+The DLL changes two things in the game's memory: the number 40 for units in a battle, and the number that sets how wide the card bar can get. Before it writes, it checks that the game code around them is exactly the code it knows. It starts no other program, has no network code and writes no files. It was made for the same game version as `paw_army41.dll`. To build it yourself, run `battle82/build.bat`. You can see its virus scan on [VirusTotal](https://www.virustotal.com/gui/file/3a84ae50c5d7161a567f7f7bdf3e611ecbc3ac09068e6dfffcf7bc132c776a2d). On 1 January 2027, 3 of 69 virus scanners flagged it (Cynet, SecureAge and Sangfor). The others, including Microsoft, found nothing. I believe the three are false alarms: the file is new and unsigned, and it changes numbers in the game's memory.
 
 ## Build it yourself
 
