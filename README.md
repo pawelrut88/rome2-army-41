@@ -32,7 +32,7 @@ The DLL is new and isn't signed, so Chrome may warn that it's rarely downloaded,
 
 ## Submod: 82 v 82 battles
 
-A separate mod that needs Armies of 41 units. It lets an army and its reinforcements have up to 82 units on the battlefield at the same time in single player campaign battles, instead of 40, and makes the bar with the unit cards in battle wider. You need a good CPU for battles this big. It isn't on Steam yet.
+A separate mod that needs Armies of 41 units. It lets an army and its reinforcements have up to 82 units on the battlefield at the same time in single player campaign battles, instead of 40, and makes the bar with the unit cards in battle wider. You need a good CPU for battles this big. It is on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867892551).
 
 It needs its own file as well, [paw_battle82.dll](paw_battle82.dll), which goes next to `Rome2.exe` like the other one. If you only use Armies of 41 units, you don't need it. The SHA-256 should be:
 
