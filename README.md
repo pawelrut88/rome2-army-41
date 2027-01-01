@@ -26,7 +26,8 @@ The game sets the limit to 20 in every new campaign, and I found no table or scr
 
 - The mod's script loads the DLL from the game folder when a campaign starts.
 - Before it writes, it checks that the game code around the number is exactly the code it knows, and that the number is 20. If not, it changes nothing.
-- It was made for Rome II 2.4.0 (`Empire.Retail.dll`, 28,708,352 bytes).
+- It was made for Rome II 2.4.0 (`Empire.Retail.dll`, 28,708,352 bytes). It does not work on 2.5.0 (Pantheon): there it changes nothing.
+- If the limit can't be set, Armies of 41 units shows a message, and its script writes the reason to `paw_army41_log.txt` in the game folder.
 
 The DLL is new and isn't signed, so Chrome may warn that it's rarely downloaded, and Windows or your antivirus may ask about it. You can see its virus scan on [VirusTotal](https://www.virustotal.com/gui/file/328d2b9e1669f02ea6288a84b1666e26ad60f670ee641fa674f27d18b5fb522a), check its SHA-256 (above), or build your own.
 
