@@ -1,20 +1,13 @@
-/* paw_battle82.dll: for the mod "82 v 82 battles" (Rome II 2.4.0, Empire.Retail.dll of 28,708,352 bytes).
-   It changes three places in the game's memory and nothing else: no hooks, no threads, no network, no files.
+/* paw_battle82.dll: for the mod "82 v 82 battles", which needs the mod "Armies of 41 units" (Rome II 2.4.0, Empire.Retail.dll of 28,708,352 bytes).
+   It changes two places in the game's memory and nothing else: no hooks, no threads, no network, no files. Nothing is saved with the campaign.
    1. paw_battle: how many units of an army with its reinforcements a campaign battle lets on the field, 40 -> BATTLE. The number stands inside an instruction (mov eax,40)
       at Empire.Retail.dll + 0x74D6F5, where the campaign makes the battle. paw_battle_off puts 40 back.
    2. paw_bar: the widest the bar with the unit cards gets in battle. The game allows its own width + (screen width - 1600) (fsub [1600.0] at Empire.Retail.dll + 0x1131E36);
       the instruction is pointed to our number BAR instead, so the bar fills the room between the unit's panel and the map. paw_bar_off puts the game's number back.
-   3. paw_army41: how many units a land army can have, 20 -> LIMIT. The number is at Empire.Retail.dll + 0x19A0C90 (+ 0x19A0C94 is ships, not touched). The same code as in
-      paw_army41.dll of the mod "Armies of 41 units". The game saves this number with the campaign; 1 and 2 are not saved.
-   Each is written only if the bytes around the place are the known ones and the number is the game's own. */
+   Both are written only if the bytes around the place are the known ones and the number is the game's own. */
 #include <windows.h>
 #include <string.h>
 typedef unsigned int u32;
-#define LIMIT 41                    /* units in a land army */
-#define LAND 0x19A0C90u
-#define SEA  0x19A0C94u
-#define GET_LAND 0x77FB90u          /* mov eax,[land]; ret */
-#define GET_SEA  0x77FBA0u          /* mov eax,[sea]; ret */
 #define BATTLE 82                   /* units of an army and its reinforcements on the battlefield */
 #define AS_TEXT_(x) #x
 #define AS_TEXT(x) AS_TEXT_(x)
@@ -82,22 +75,6 @@ static const char *battle_off(u32 b) { return battle_limit(b, BATTLE, 40, "alrea
 static const char *bar_on(u32 b)     { return bar(b, 1); }
 static const char *bar_off(u32 b)    { return bar(b, 0); }
 
-static int reader(u32 at, u32 value)
-{
-    const unsigned char *p = (const unsigned char *)at;
-    return p[0] == 0xA1 && *(const u32 *)(p + 1) == value && p[5] == 0xC3;
-}
-
-static const char *raise_limit(u32 b)
-{
-    volatile u32 *land = (volatile u32 *)(b + LAND), *sea = (volatile u32 *)(b + SEA);
-    if (!reader(b + GET_LAND, b + LAND) || !reader(b + GET_SEA, b + SEA)) return "wrong game build";
-    if (*land == LIMIT) return "already " AS_TEXT(LIMIT);
-    if (*land != 20 || *sea < 1 || *sea > 100) return "not 20, left alone";
-    *land = LIMIT;
-    return *land == LIMIT ? "set to " AS_TEXT(LIMIT) : "not set";
-}
-
 static int answer(void *L, const char *(*what)(u32))
 {
     const char *r; u32 b = base();
@@ -113,7 +90,6 @@ static int answer(void *L, const char *(*what)(u32))
     return 1;
 }
 
-__declspec(dllexport) int __cdecl paw_army41(void *L)     { return answer(L, raise_limit); }
 __declspec(dllexport) int __cdecl paw_battle(void *L)     { return answer(L, battle); }
 __declspec(dllexport) int __cdecl paw_battle_off(void *L) { return answer(L, battle_off); }
 __declspec(dllexport) int __cdecl paw_bar(void *L)        { return answer(L, bar_on); }

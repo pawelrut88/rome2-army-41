@@ -25,8 +25,7 @@ events.WorldCreated[#events.WorldCreated + 1] = function()
 	local ok, mp = pcall(function() return game():model():is_multiplayer() end)
 	local on = ok and not mp   -- not readable: the game's own numbers too, in case an earlier campaign set ours
 	result, bar = ask(on and "paw_battle" or "paw_battle_off"), ask(on and "paw_bar" or "paw_bar_off")
-	local army = package.loaded["data.lua_scripts.paw_army41"]   -- it is asked first; if it failed too, it tells the player, with the same message
-	waiting = on and TELL[result] and not (type(army) == "table" and TELL[army.result]) or false
+	waiting = on and TELL[result] or false
 end
 
 -- Without the DLL the player gets a message at the first click (the game opens none while an intro runs), not over diplomacy, a movie or a dialogue box, not on the click on End Turn, three times at most.
