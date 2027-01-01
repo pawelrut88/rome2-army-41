@@ -2,7 +2,7 @@
 
 Raises the limit of units in a land army from 20 to 41, for you and for the AI. It works with the game without mods, Divide et Impera and my First Triumvirate mod. It may work with other mods too, but I have only tested it with these three.
 
-The mod is on the Steam Workshop: link coming. It needs one file that Steam doesn't install, `paw_army41.dll`. You get it here, with all the source code.
+The mod is on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867693604). It needs one file that Steam doesn't install, `paw_army41.dll`. You get it here, with all the source code.
 
 ## Installation
 
@@ -55,7 +55,7 @@ pcall(require, "data.lua_scripts.paw_army41_cards")
 
 ## Known issues
 
-See the Steam page.
+See the [Steam page](https://steamcommunity.com/sharedfiles/filedetails/?id=3867693604).
 
 ## Licence
 
